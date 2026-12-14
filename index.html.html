@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1713">
+<title>قوافي | مجتمع الشعراء</title>
+<style>
+:root{--bg:#0b1713;--panel:#14231d;--panel2:#1b3027;--gold:#d6bd72;--muted:#a9b8af;--line:#2b4438}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1a3428,#0b1713 55%);color:#f4f2e9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:26px 20px 18px;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:29px;font-weight:900;color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+main{max-width:760px;margin:auto;padding:0 16px 100px}.welcome,.card{background:linear-gradient(145deg,#1a3025,#122019);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:19px;margin:0 0 14px}p{line-height:1.8}.muted{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--gold);font-size:12px}
+.tabs,.filters{display:flex;gap:8px;overflow:auto;padding:8px 0}.tabs button,.filters button{white-space:nowrap}
+button{border:0;border-radius:13px;padding:12px 15px;background:var(--gold);color:#172219;font-weight:800;font-size:14px;cursor:pointer}
+button.secondary{background:var(--panel2);color:#e9eee9;border:1px solid var(--line)}
+button.active{background:var(--gold);color:#142018}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 12px;border-radius:12px;border:1px solid var(--line);background:#0c1913;color:#fff;font:inherit}
+textarea{min-height:120px;resize:vertical}.poem{white-space:pre-wrap;line-height:2;font-size:17px;margin:15px 0;color:#f5f0df}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1}
+.page{display:none}.page.active{display:block}.empty{text-align:center;color:var(--muted);padding:25px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1713ee;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px}
+nav button{background:transparent;color:var(--muted);padding:10px;font-size:12px}nav button.active{background:#26372d;color:var(--gold)}
+.notice{font-size:12px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<header><div><div class="brand">قَوافِي</div><div class="sub">مساحة تجمع القصيدة وأهلها</div></div><span class="pill">نسخة تجريبية</span></header>
+<main>
+<section id="feed" class="page active">
+<div class="welcome"><h2>مرحبًا بك في قوافي</h2><p class="muted">منصة أدبية للشعراء ومحبي القصيدة، شارك نصوصك واكتشف أصواتًا شعرية جديدة.</p><button onclick="showPage('publish')">＋ انشر قصيدتك</button></div>
+<div class="filters" id="filters"><button class="secondary active" onclick="filterPoems('الكل',this)">الكل</button><button class="secondary" onclick="filterPoems('نبطي',this)">نبطي</button><button class="secondary" onclick="filterPoems('فصيح',this)">فصيح</button><button class="secondary" onclick="filterPoems('غزل',this)">غزل</button><button class="secondary" onclick="filterPoems('حكمة',this)">حكمة</button><button class="secondary" onclick="filterPoems('وصف',this)">وصف</button></div>
+<div id="poems"></div>
+</section>
+<section id="publish" class="page">
+<div class="card"><h2>نشر قصيدة</h2><label>عنوان القصيدة</label><input id="title" placeholder="اكتب عنوانًا لقصيدتك"><label>اسم الشاعر</label><input id="author" placeholder="اسمك أو لقبك"><label>التصنيف</label><select id="category"><option>نبطي</option><option>فصيح</option><option>غزل</option><option>حكمة</option><option>مدح</option><option>وصف</option></select><label>نص القصيدة</label><textarea id="body" placeholder="اكتب أبياتك هنا..."></textarea><button onclick="publish()">نشر القصيدة</button></div>
+</section>
+<section id="contests" class="page">
+<div class="card"><h2>المسابقات الأدبية</h2><p class="muted">مساحة للتحديات الشعرية الأسبوعية والشهرية.</p><div class="card"><span class="pill">قريبًا</span><h2>تحدي البيت الواحد</h2><p class="muted">اكتب بيتًا حول موضوع تختاره إدارة قوافي.</p></div><div class="card"><span class="pill">قريبًا</span><h2>مسابقة القصيدة</h2><p class="muted">مسابقة دورية بمشاركة لجنة تحكيم.</p></div></div>
+</section>
+<section id="profile" class="page">
+<div class="card"><h2>ملفي الأدبي</h2><p class="muted">يمكنك نشر قصائدك ومتابعة تفاعلك في هذه النسخة التجريبية.</p><p id="count">قصائدي: ٠</p><p class="notice">الملف الشخصي العام وتسجيل الحسابات والدعوات ستُضاف عند ربط المنصة بخادم وقاعدة بيانات.</p></div>
+</section>
+</main>
+<nav><button class="active" onclick="showPage('feed',this)">الرئيسية</button><button onclick="showPage('publish',this)">نشر</button><button onclick="showPage('contests',this)">المسابقات</button><button onclick="showPage('profile',this)">ملفي</button></nav>
+<script>
+const starter=[
+{title:"على درب القصيد",author:"قوافي",category:"نبطي",body:"يا مرحبا باللي حضر قدره يبان\\nوالطيب يبقى في فعوله وعنوانه",likes:0},
+{title:"ومضة",author:"قوافي",category:"فصيح",body:"إذا نطقَ الجمالُ غدا قصيدًا\\nوأورقَ في حروفِ الشعرِ معنى",likes:0}
+];
+let posts=JSON.parse(localStorage.getItem('qawafi_posts')||'null')||starter;
+function save(){localStorage.setItem('qawafi_posts',JSON.stringify(posts))}
+function render(list=posts){document.getElementById('poems').innerHTML=list.length?list.map((p,i)=>`<article class="card"><div class="meta"><span>${esc(p.author)} · ${esc(p.category)}</span><span class="pill">${esc(p.title)}</span></div><div class="poem">${esc(p.body)}</div><div class="actions"><button class="secondary" onclick="like(${posts.indexOf(p)})">♡ إعجاب ${p.likes||0}</button><button class="secondary" onclick="sharePost(${posts.indexOf(p)})">مشاركة</button></div></article>`).join(''):'<div class="card empty">لا توجد قصائد في هذا التصنيف بعد.</div>';document.getElementById('count').textContent='قصائدي المنشورة على هذا الجهاز: '+posts.length}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function publish(){let title=document.getElementById('title').value.trim(),author=document.getElementById('author').value.trim()||'شاعر',body=document.getElementById('body').value.trim(),category=document.getElementById('category').value;if(!title||!body){alert('اكتب عنوان القصيدة ونصها أولًا.');return}posts.unshift({title,author,body,category,likes:0});save();render();document.getElementById('title').value='';document.getElementById('body').value='';showPage('feed');}
+function like(i){posts[i].likes=(posts[i].likes||0)+1;save();render()}
+function sharePost(i){let p=posts[i];let t=p.title+' — '+p.author+'\n'+p.body;if(navigator.share)navigator.share({title:p.title,text:t});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('تم نسخ القصيدة'))}
+function filterPoems(cat,el){document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));el.classList.add('active');render(cat==='الكل'?posts:posts.filter(p=>p.category===cat))}
+function showPage(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(el&&el.parentElement===document.querySelector('nav'))el.classList.add('active');else{let b=[...document.querySelectorAll('nav button')].find(x=>x.textContent.trim()===(id==='feed'?'الرئيسية':id==='publish'?'نشر':id==='contests'?'المسابقات':'ملفي'));if(b)b.classList.add('active')}window.scrollTo(0,0)}
+render();
+</script>
+</body></html>
